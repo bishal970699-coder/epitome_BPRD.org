@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epitome - Computer Education Institute, Barpeta Road</title>
+    <style>
+        /* Basic Reset and Professional Font */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9; /* Light background */
+            color: #333;
+        }
+        
+        /* Header Styling */
+        .header {
+            background-color: #007BFF; /* Primary blue color */
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        .header span {
+            font-size: 0.8em;
+            display: block;
+            opacity: 0.9;
+        }
+
+        /* Navigation Bar */
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        
+        .navbar li {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: #0056b3; /* Darker shade on hover */
+            border-radius: 5px;
+        }
+
+        /* Dropdown Menu (for Course Details) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 200px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            z-index: 1;
+            top: 100%; /* Position below the main link */
+            left: 0;
+            border-top: 3px solid #007BFF;
+        }
+        
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: #e2e6ea;
+            color: #007BFF;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('computer-education-image.jpg') center/cover no-repeat; /* **REPLACE THIS IMAGE** */
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 600px;
+        }
+
+        /* Main Content Styling */
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+
+        .section-title {
+            color: #007BFF;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 10px;
+        }
+
+        /* Home Content Specific Styling */
+        .home-content p {
+            line-height: 1.6;
+            font-size: 1.1em;
+            text-align: justify;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .stat-box h3 {
+            color: #28a745;
+            font-size: 2.5em;
+            margin: 5px 0;
+        }
+
+        /* Contact Details Styling */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding-top: 20px;
+        }
+
+        .contact-item {
+            flex-basis: 45%;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 3px solid #007BFF;
+        }
+
+        .contact-item h4 {
+            color: #007BFF;
+            margin-top: 0;
+        }
+
+        /* Course List Styling */
+        .course-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .course-item {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 10px;
+            width: 28%;
+            min-width: 250px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Admission Form Styling (omitted for brevity, assume previous styles apply) */
+        .form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"], .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        
+        /* Footer Styling */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Epitome <span>Computer Education Institute, Barpeta Road</span></h1>
+        <div class="navbar">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown">
+                    <a href="#courses">Courses ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#course-dca">DCA (Diploma in Computer Applications)</a>
+                        <a href="#course-tally">Tally ERP/Prime</a>
+                        <a href="#course-web">Web Development</a>
+                        <a href="#course-graphic">Graphic Design</a>
+                        <a href="#course-programming">Programming</a>
+                    </div>
+                </li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#contact-us-section">Contact Us</a></li> </ul>
+        </div>
+    </div>
+
+    <div class="hero" id="top">
+        <h2>Shape Your Future with **Technology**</h2>
+        <p>Providing quality computer education and skill development in Barpeta Road.</p>
+    </div>
+
+    <div class="container" id="home">
+        <h2 class="section-title">Welcome to Epitome - Your Gateway to Digital Excellence</h2>
+        <div class="home-content">
+            <p>
+                **Epitome Computer Education Institute, Barpeta Road**, is dedicated to providing high-quality, industry-relevant computer training. Since our establishment in **2003**, we've been committed to empowering students with the practical skills needed to thrive in the modern job market. Our curriculum is designed by experts to cover fundamental to advanced concepts in IT, tailored for students from all backgrounds.
+            </p>
+            <p>
+                We believe in **practical, hands-on learning** guided by certified instructors in a state-of-the-art lab environment. Whether you're aiming for a government job, a career in software, or simply want to master essential digital skills, Epitome is the perfect place to start your journey. Join us and become a part of Barpeta Road's growing technological hub!
+            </p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Students Trained</p>
+            </div>
+            <div class="stat-box">
+                <h3>10+</h3>
+                <p>Certified Courses</p>
+            </div>
+            <div class="stat-box">
+                <h3>5K+ Sq.Ft</h3>
+                <p>Modern Lab Space</p>
+            </div>
+        </div>
+    </div>
+    
+    <hr>
+
+    <div class="container" id="courses">
+        <h2 class="section-title">Our Popular Course Offerings</h2>
+        <div class="course-list">
+            
+            <div class="course-item" id="course-dca">
+                <h3>DCA (Computer Applications)</h3>
+                <p>Master the fundamentals of computer operation, MS Office suite, and internet basics for office readiness.</p>
+            </div>
+            
+            <div class="course-item" id="course-tally">
+                <h3>Tally ERP/Prime</h3>
+                <p>Comprehensive training in accounting software, including GST, payroll, and financial management.</p>
+            </div>
+            
+            <div class="course-item" id="course-web">
+                <h3>Web Development Basics</h3>
+                <p>Learn to build modern websites using HTML5, CSS3, and JavaScript, starting your career in design.</p>
+            </div>
+        </div>
+    </div>
+    
+    <hr>
+
+    <div class="container" id="admission">
+        <h2 class="section-title">Online Admission Form</h2>
+        <form action="/submit-admission" method="POST">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="course">Interested Course:</label>
+                <select id="course" name="course" required>
+                    <option value="">-- Select a Course --</option>
+                    <option value="DCA">DCA (Diploma in Computer Applications)</option>
+                    <option value="Tally">Tally ERP/Prime</option>
+                    <option value="WebDev">Web Development Basics</option>
+                </select>
+            </div>
+            <button type="submit" class="submit-btn">Submit Application</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <div class="container" id="contact-us-section">
+        <h2 class="section-title">Get in Touch with Epitome</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h4>🏢 Institute Address</h4>
+                <p>
+                    **Epitome Computer Education Institute**<br>
+                    Basanti Complex 1st Floor<br>
+                    Main Road, Near Choudhuri Market<br>
+                    Barpeta Road, PIN: 781315<br>
+                    Assam, India
+                </p>
+                <a href="https://maps.google.com/?q=Barpeta+Road+Epitome+Computer+Institute" target="_blank">**[https://www.google.com/maps/dir/Barpeta+Road,+Assam/Barpeta+-+Guagacha+Rd,+Barpeta+Road,+Assam+781315/@26.5005591,90.9688872,359m/data=!3m2!1e3!4b1!4m13!4m12!1m5!1m1!1s0x3759740e65c7bdc7:0x3fe9b3b6af73ef54!2m2!1d90.9701192!2d26.5016673!1m5!1m1!1s0x3759751d9ee87b3f:0xca5cdd33969f585b!2m2!1d90.9702421!2d26.4991967?entry=ttu&g_ep=EgoyMDI1MTAyMi4wIKXMDSoASAFQAw%3D%3D]**</a> 
+            </div>
+            <div class="contact-item">
+                <h4>📞 Contact Details</h4>
+                <p>
+                    **Admissions Desk:** +91 8135052150<br>
+                    **Office Line:** 8876189916<br>
+                    **Email:** <a href="adisaha235@gmail.com">adisaha235@gmail.com</a><br>
+                    **Working Hours:** Mon - Sat, 9:00 AM - 8:00 PM, Sunday 9:00AM - 2:00 PM
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Epitome Computer Education Institute. All rights reserved.</p>
+        <p>Managed by Epitome, Barpeta Road.</p>
+    </div>
+
+</body>
+</html>
